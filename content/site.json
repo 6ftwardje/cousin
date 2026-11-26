@@ -149,6 +149,35 @@
       }
     ]
   },
+  "education": {
+    "title": [
+      "Kapperslessen",
+      "in het salon."
+    ],
+    "intro": "Begin je aan het kappersvak of wil je je technieken bijschaven? Volg les bij Cousin in Aalter.",
+    "image": "salon.webp",
+    "imageAlt": "Kapper föhnt kort haar met een borstel.",
+    "homeTitle": "Kapperslessen bij Cousin.",
+    "homeText": "Voor beginners en kappers die hun technieken willen bijschaven. Je volgt les in ons salon in Aalter.",
+    "confirmationTitle": "Je aanmelding is verstuurd.",
+    "confirmationText": "Bedankt voor je interesse in Cousin Education. We nemen contact met je op via het e-mailadres dat je doorgaf.",
+    "tracks": [
+      {
+        "id": "beginners",
+        "label": "Beginners",
+        "title": "Voor beginners.",
+        "cta": "Aanmelden als beginner",
+        "text": "Wil je de basis van het kappersvak leren? Vertel ons waar je staat en wat je graag wil kunnen."
+      },
+      {
+        "id": "bijscholing",
+        "label": "Bijscholing",
+        "title": "Bijscholing voor kappers.",
+        "cta": "Aanmelden voor bijscholing",
+        "text": "Sta je al achter de stoel? Geef aan welke technieken je wil opfrissen of verder oefenen."
+      }
+    ]
+  },
   "team": {
     "eyebrow": "TEAM",
     "title": [

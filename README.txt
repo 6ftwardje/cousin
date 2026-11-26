@@ -5,13 +5,14 @@ STARTEN
 Vanuit deze map: npm run dev
 Preview: http://localhost:4173
 Productiebestanden bouwen: npm run build
-Structuur, links en assets controleren: npm run check
+Structuur, links, assets en Education-intake controleren: npm run check
 Node.js 22 of nieuwer. Geen npm-installatie of externe runtime-dependencies nodig.
 
 WAT ER STAAT
-Zes echte HTML-pagina's, volgens het websitevoorstel van 28 augustus 2026:
+De zes HTML-pagina's uit het websitevoorstel van 28 augustus 2026:
 Home (/), Cousin (/cousin/), Services & prijzen (/services/), Team (/team/),
 Gallery (/gallery/), Contact (/contact/).
+Education (/education/) bevat de intake voor praktijklessen in het salon.
 
 De home is de eerste uitgewerkte visuele richting. De vijf vervolgpagina's
 hebben een samenhangende basis. De gallery heeft filters en een vergroting.
@@ -95,7 +96,18 @@ netlify.toml stelt Node.js 22, npm run build en de publicatiemap dist in.
 Alleen de bestanden in dist worden gepubliceerd.
 
 Dit blijft een ontwerppreview: de HTML, robots.txt en X-Robots-Tag-header staan
-bewust op noindex / Disallow. Er is geen tracking, formulierbackend of CMS.
+bewust op noindex / Disallow. Er is geen tracking of CMS.
 SEO-titels, descriptions en OG-basismetadata zijn aanwezig. Canonical, sitemap,
 OG-image en volledige HairSalon structured data volgen met het definitieve
 domein en bevestigde publieke gegevens. Contact verloopt via tel: en mailto:.
+
+EDUCATION-INTAKE
+Netlify Forms verwerkt het statische formulier education-intake. Controleer vóór
+publicatie in Netlify onder Forms of formulierdetectie aanstaat en schakel die
+zo nodig in. Deploy daarna de site zodat Netlify het formulier vindt.
+Aanmeldingen staan in Netlify onder Forms > education-intake. Stel desgewenst
+een e-mailmelding in via Forms > Submission notifications.
+Na verzending verschijnt een bevestiging op de pagina. Zonder JavaScript
+opent de Nederlandstalige bevestigingspagina op /education/bedankt/.
+De lokale preview toont het formulier. Verzending werkt op Netlify zodra het
+formulier daar is gedetecteerd.

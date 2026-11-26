@@ -11,6 +11,7 @@ const routes = [
   { id: 'home', href: '/', label: 'Home' },
   { id: 'cousin', href: '/cousin/', label: 'Cousin' },
   { id: 'services', href: '/services/', label: 'Services & prijzen' },
+  { id: 'education', href: '/education/', label: 'Education' },
   { id: 'team', href: '/team/', label: 'Team' },
   { id: 'gallery', href: '/gallery/', label: 'Gallery' },
   { id: 'contact', href: '/contact/', label: 'Contact' }
@@ -62,9 +63,13 @@ function pressFeature(press) {
   </section>`;
 }
 
+function educationTeaser(education) {
+  return `<section class="education-teaser section-pad" aria-labelledby="education-teaser-title"><div class="reveal"><span class="eyebrow">COUSIN EDUCATION</span><h2 id="education-teaser-title">${escape(education.homeTitle)}</h2></div><div class="education-teaser-copy reveal"><p>${escape(education.homeText)}</p>${link('/education/', 'Ontdek Education')}</div></section>`;
+}
+
 function home(data) {
   const h = data.home;
-  return `<section class="hero" aria-labelledby="hero-title">${image('hero.webp', 'Natuurlijk golvend haar', 'hero-image', true)}<div class="hero-shade"></div><h1 id="hero-title" class="hero-wordmark">${image('cousin-logo.png', 'Cousin — kapsalon in Aalter', '', true)}</h1><div class="hero-copy"><span class="eyebrow">${escape(h.eyebrow)}</span><h2>${lines(h.headline)}</h2><p>${escape(h.intro)}</p>${booking(data, 'Maak een afspraak', 'button button-cream')}</div><a href="#hello" class="hero-scroll" aria-label="Ontdek Cousin"><span>MEER COUSIN</span><span class="scroll-circle">↓</span></a></section><div class="brand-strip"><span>CUT.</span>${star}<span>COLOUR.</span>${star}<span>STYLE.</span>${star}<span>COUSIN.</span>${star}<span class="strip-location">AALTER, BE</span></div><section class="intro-section section-pad" id="hello"><div class="intro-label"><span class="eyebrow">${escape(h.storyEyebrow)}</span></div><div class="intro-content reveal"><h2>${lines(h.storyTitle)}</h2><div class="intro-bottom"><p>${escape(h.storyText)}</p>${link('/cousin/', 'Over Cousin')}</div></div></section><section class="atmosphere-section"><figure class="atmosphere-image reveal">${image('studio.webp', 'Ronde spiegels en een modern saloninterieur')}</figure><div class="atmosphere-copy reveal">${star}<p>${escape(h.storyNote)}</p><span class="eyebrow">COUSIN · AALTER</span></div></section><section class="services-section section-pad"><div class="section-heading"><div><span class="eyebrow">BEHANDELINGEN</span><h2>${lines(h.servicesTitle)}</h2></div><p>Je kan ons ook eerst om advies vragen.</p></div><div class="service-list">${data.services.map(s => `<a class="service-row reveal" href="/services/#${s.id}"><h3>${escape(s.name)}</h3><span class="service-label">${escape(s.label)}</span><span class="service-arrow">${northeast}</span></a>`).join('')}</div>${link('/services/', 'Bekijk de behandelingen')}</section>${pressFeature(h.press)}<section class="home-gallery section-pad"><div class="section-heading"><div><span class="eyebrow">GALLERY</span><h2>${lines(h.galleryTitle)}</h2></div>${link('/gallery/', 'Bekijk de gallery')}</div><div class="gallery-preview">${[data.gallery.images[0], data.gallery.images[1], data.gallery.images[3]].map(item => galleryItem(item)).join('')}</div></section>${finalCta(data)}`;
+  return `<section class="hero" aria-labelledby="hero-title">${image('hero.webp', 'Natuurlijk golvend haar', 'hero-image', true)}<div class="hero-shade"></div><h1 id="hero-title" class="hero-wordmark">${image('cousin-logo.png', 'Cousin — kapsalon in Aalter', '', true)}</h1><div class="hero-copy"><span class="eyebrow">${escape(h.eyebrow)}</span><h2>${lines(h.headline)}</h2><p>${escape(h.intro)}</p>${booking(data, 'Maak een afspraak', 'button button-cream')}</div><a href="#hello" class="hero-scroll" aria-label="Ontdek Cousin"><span>MEER COUSIN</span><span class="scroll-circle">↓</span></a></section><div class="brand-strip"><span>CUT.</span>${star}<span>COLOUR.</span>${star}<span>STYLE.</span>${star}<span>COUSIN.</span>${star}<span class="strip-location">AALTER, BE</span></div><section class="intro-section section-pad" id="hello"><div class="intro-label"><span class="eyebrow">${escape(h.storyEyebrow)}</span></div><div class="intro-content reveal"><h2>${lines(h.storyTitle)}</h2><div class="intro-bottom"><p>${escape(h.storyText)}</p>${link('/cousin/', 'Over Cousin')}</div></div></section><section class="atmosphere-section"><figure class="atmosphere-image reveal">${image('studio.webp', 'Ronde spiegels en een modern saloninterieur')}</figure><div class="atmosphere-copy reveal">${star}<p>${escape(h.storyNote)}</p><span class="eyebrow">COUSIN · AALTER</span></div></section><section class="services-section section-pad"><div class="section-heading"><div><span class="eyebrow">BEHANDELINGEN</span><h2>${lines(h.servicesTitle)}</h2></div><p>Je kan ons ook eerst om advies vragen.</p></div><div class="service-list">${data.services.map(s => `<a class="service-row reveal" href="/services/#${s.id}"><h3>${escape(s.name)}</h3><span class="service-label">${escape(s.label)}</span><span class="service-arrow">${northeast}</span></a>`).join('')}</div>${link('/services/', 'Bekijk de behandelingen')}</section>${educationTeaser(data.education)}${pressFeature(h.press)}<section class="home-gallery section-pad"><div class="section-heading"><div><span class="eyebrow">GALLERY</span><h2>${lines(h.galleryTitle)}</h2></div>${link('/gallery/', 'Bekijk de gallery')}</div><div class="gallery-preview">${[data.gallery.images[0], data.gallery.images[1], data.gallery.images[3]].map(item => galleryItem(item)).join('')}</div></section>${finalCta(data)}`;
 }
 
 function about(data) {
@@ -74,6 +79,89 @@ function about(data) {
 
 function services(data) {
   return `${pageHeading(data.servicesPage)}<div class="services-intro section-pad"><p class="content-note">${escape(data.servicesPage.priceNote)}</p><nav class="service-jump" aria-label="Ga naar behandeling">${data.services.map(s => `<a href="#${s.id}">${escape(s.name)} ↓</a>`).join('')}</nav></div><div class="services-details">${data.services.map(s => `<section class="service-detail section-pad" id="${s.id}"><div class="service-detail-copy reveal"><span class="eyebrow">${escape(s.label)}</span><h2>${escape(s.name)}</h2><p>${escape(s.description)}</p><ul>${s.items.map(item => `<li>${escape(item)}${arrow}</li>`).join('')}</ul><div class="service-price">${s.priceFrom === null ? 'Vraag ons naar de prijs.' : `Vanaf € ${Number(s.priceFrom).toFixed(2).replace('.', ',')}`}</div>${booking(data, 'Maak een afspraak', 'button button-dark')}</div><figure class="service-detail-image reveal">${image(s.image, s.label)}</figure></section>`).join('')}</div><section class="faq section-pad"><span class="eyebrow">HANDIG OM TE WETEN</span><h2>Even praktisch.</h2>${data.servicesPage.faq.map(item => `<details><summary>${escape(item.question)}<span aria-hidden="true">+</span></summary><p>${escape(item.answer)}</p></details>`).join('')}</section>${finalCta(data)}`;
+}
+
+function education(data) {
+  const page = data.education;
+  const email = escape(data.brand.email);
+  return `<section class="education-hero" aria-labelledby="education-title">
+    <div class="education-hero-copy">
+      <span class="eyebrow">COUSIN EDUCATION · AALTER</span>
+      <h1 id="education-title">${lines(page.title)}</h1>
+      <p>${escape(page.intro)}</p>
+      <a class="button button-cream" href="#aanmelden">Naar het intakeformulier${arrow}</a>
+    </div>
+    <figure class="education-hero-image">${image(page.image, page.imageAlt, '', true)}<figcaption>Sfeerbeeld</figcaption></figure>
+  </section>
+  <section class="education-program section-pad" aria-labelledby="program-title">
+    <h2 id="program-title" class="reveal">Welke lessen passen bij jou?</h2>
+    <div class="education-tracks">
+      ${page.tracks.map(track => `<article class="education-track reveal">
+        <h3>${escape(track.title)}</h3>
+        <p>${escape(track.text)}</p>
+        <a class="text-link" href="#aanmelden" data-education-track="${escape(track.id)}">${escape(track.cta)}${arrow}</a>
+      </article>`).join('')}
+    </div>
+  </section>
+  <section class="education-intake section-pad" id="aanmelden" aria-labelledby="intake-title" tabindex="-1">
+    <div class="education-intake-copy reveal">
+      <span class="eyebrow">INTAKE</span>
+      <h2 id="intake-title">Meld je aan.</h2>
+      <p>Vertel ons wat je wil leren. We nemen contact met je op om te bespreken welke lessen bij je passen.</p>
+    </div>
+    <div class="education-intake-panel">
+      <form class="intake-form" name="education-intake" method="POST" action="/education/bedankt/" data-netlify="true" netlify-honeypot="bot-field">
+        <div hidden><label>Laat dit veld leeg <input name="bot-field"></label></div>
+        <fieldset class="intake-track">
+          <legend>Welke lessen zoek je?</legend>
+          <div class="intake-choices">
+            ${page.tracks.map(track => `<label class="intake-choice"><input type="radio" name="traject" value="${escape(track.id)}" required><span>${escape(track.label)}</span></label>`).join('')}
+          </div>
+        </fieldset>
+        <div class="intake-contact">
+          <label for="intake-name">Voor- en achternaam</label>
+          <input id="intake-name" name="naam" autocomplete="name" maxlength="150" required>
+          <div class="intake-contact-pair">
+            <div>
+              <label for="intake-email">E-mailadres</label>
+              <input id="intake-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div>
+              <label for="intake-phone">Telefoonnummer <span>(optioneel)</span></label>
+              <input id="intake-phone" name="telefoon" type="tel" autocomplete="tel" maxlength="40">
+            </div>
+          </div>
+        </div>
+        <div class="intake-goal">
+          <label for="intake-goal">Wat wil je leren? <span>(optioneel)</span></label>
+          <p id="intake-goal-help">Vertel gerust kort over je ervaring en welke technieken je wil oefenen.</p>
+          <textarea id="intake-goal" name="leerdoel" rows="4" maxlength="1500" aria-describedby="intake-goal-help"></textarea>
+        </div>
+        <div class="intake-send">
+          <button type="submit" class="button button-dark"><span data-intake-submit-label>Verstuur mijn aanmelding</span>${arrow}</button>
+          <p>We gebruiken je gegevens om je aanmelding op te volgen.</p>
+        </div>
+        <p class="intake-error" data-intake-error tabindex="-1" hidden>Versturen is niet gelukt. Probeer het opnieuw of <a href="mailto:${email}?subject=Cousin%20Education">mail ons</a>.</p>
+      </form>
+      <div class="intake-success" data-intake-success hidden>
+        <h3 tabindex="-1">${escape(page.confirmationTitle)}</h3>
+        <p>${escape(page.confirmationText)}</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+export function renderEducationThanks(data) {
+  return renderPage('educationThanks', data, 'education');
+}
+
+function educationThanks(data) {
+  return `<section class="education-thanks section-pad">
+    <span class="eyebrow">COUSIN EDUCATION</span>
+    <h1>${escape(data.education.confirmationTitle)}</h1>
+    <p>${escape(data.education.confirmationText)}</p>
+    ${link('/education/', 'Terug naar Education')}
+  </section>`;
 }
 
 function team(data) {
@@ -89,9 +177,9 @@ function contact(data) {
   return `${pageHeading(data.contact)}<section class="contact-section section-pad"><div class="contact-main reveal"><span class="eyebrow">TELEFOON & E-MAIL</span><a class="contact-email" href="mailto:${escape(b.email)}">${escape(b.email)}${northeast}</a><a class="contact-phone" href="tel:${escape(b.phoneHref)}">${escape(b.phone)}${northeast}</a><div class="contact-booking"><h2>Een afspraak maken?</h2><p>Bel of mail ons. Dan spreken we een moment af.</p>${booking(data, 'Maak een afspraak', 'button button-dark')}</div></div><div class="contact-practical reveal"><div><span class="eyebrow">HET SALON</span><h2>${escape(b.location)}<span class="sage-dot">.</span></h2><p>${escape(b.publicAddress || data.contact.locationNote)}</p>${b.publicAddress ? link(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.publicAddress)}`, 'Bekijk de route') : ''}</div><div><span class="eyebrow">OPENINGSUREN</span>${Array.isArray(b.openingHours) ? `<dl>${b.openingHours.map(h => `<div><dt>${escape(h.day)}</dt><dd>${escape(h.hours)}</dd></div>`).join('')}</dl>` : `<p>${escape(data.contact.hoursNote)}</p>`}</div></div></section><section class="contact-signoff"><span>TOT SNEL</span>${star}<span>BIJ COUSIN.</span></section>`;
 }
 
-const renderers = { home, cousin: about, services, team, gallery, contact };
-export function renderPage(page, data) {
-  const titles = { home: 'Cousin — Good hair. Better mood. | Kapsalon Aalter', cousin: 'Het verhaal van Cousin | Kapsalon Aalter', services: 'Services & prijzen | Cousin Aalter', team: 'Bjarne van Cousin | Kapsalon Aalter', gallery: 'Foto’s en inspiratie | Cousin Aalter', contact: 'Contact en afspraken | Cousin Aalter' };
-  const descriptions = { home: 'Knippen, kleuren en stylen bij Bjarne en Gilles in Aalter. Maak een afspraak bij Cousin of bekijk de behandelingen.', cousin: data.about.intro, services: data.servicesPage.intro, team: data.team.intro, gallery: data.gallery.intro, contact: data.contact.intro };
-  return `<!doctype html><html lang="nl-BE"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f5f3ed"><title>${escape(titles[page])}</title><meta name="description" content="${escape(descriptions[page])}"><meta property="og:title" content="${escape(titles[page])}"><meta property="og:description" content="${escape(descriptions[page])}"><meta property="og:type" content="website"><meta property="og:locale" content="nl_BE"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/manrope-regular.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/styles.css"><script src="/main.js" defer></script></head><body class="page-${page}">${header(page, data)}<main id="main" tabindex="-1">${renderers[page](data)}</main>${footer(data)}${dialogs(data)}</body></html>`;
+const renderers = { home, cousin: about, services, education, educationThanks, team, gallery, contact };
+export function renderPage(page, data, activePage = page) {
+  const titles = { home: 'Cousin — Good hair. Better mood. | Kapsalon Aalter', cousin: 'Het verhaal van Cousin | Kapsalon Aalter', services: 'Services & prijzen | Cousin Aalter', education: 'Kapperslessen in Aalter | Cousin Education', educationThanks: 'Bedankt voor je aanmelding | Cousin Education', team: 'Bjarne van Cousin | Kapsalon Aalter', gallery: 'Foto’s en inspiratie | Cousin Aalter', contact: 'Contact en afspraken | Cousin Aalter' };
+  const descriptions = { home: 'Knippen, kleuren en stylen bij Bjarne en Gilles in Aalter. Maak een afspraak bij Cousin of bekijk de behandelingen.', cousin: data.about.intro, services: data.servicesPage.intro, education: data.education.intro, educationThanks: 'Bedankt voor je aanmelding bij Cousin Education.', team: data.team.intro, gallery: data.gallery.intro, contact: data.contact.intro };
+  return `<!doctype html><html lang="nl-BE"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f5f3ed"><title>${escape(titles[page])}</title><meta name="description" content="${escape(descriptions[page])}"><meta property="og:title" content="${escape(titles[page])}"><meta property="og:description" content="${escape(descriptions[page])}"><meta property="og:type" content="website"><meta property="og:locale" content="nl_BE"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/manrope-regular.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/styles.css"><script src="/main.js" defer></script></head><body class="page-${page}">${header(activePage, data)}<main id="main" tabindex="-1">${renderers[page](data)}</main>${footer(data)}${dialogs(data)}</body></html>`;
 }

@@ -181,6 +181,53 @@ document.querySelectorAll('.faq details').forEach(details => details.addEventLis
   if (details.open) animate(details.querySelector('p'), [{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
 }));
 
+const intakeForm = document.querySelector('.intake-form');
+if (intakeForm) {
+  const tracks = intakeForm.elements.namedItem('traject');
+  document.querySelectorAll('[data-education-track]').forEach(link => {
+    link.addEventListener('click', () => {
+      tracks.value = link.dataset.educationTrack;
+    });
+  });
+
+  const submit = intakeForm.querySelector('button[type="submit"]');
+  const submitLabel = submit.querySelector('[data-intake-submit-label]');
+  const error = intakeForm.querySelector('[data-intake-error]');
+  const success = document.querySelector('[data-intake-success]');
+
+  intakeForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+
+    const body = new URLSearchParams(new FormData(intakeForm));
+    body.set('form-name', intakeForm.name);
+    error.hidden = true;
+    submit.disabled = true;
+    submitLabel.textContent = 'Bezig met versturen…';
+
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body,
+        signal: AbortSignal.timeout(20000)
+      });
+      if (!response.ok) throw new Error('Education intake was not accepted');
+
+      intakeForm.reset();
+      intakeForm.hidden = true;
+      success.hidden = false;
+      success.querySelector('h3').focus();
+    } catch {
+      error.hidden = false;
+      error.focus();
+    } finally {
+      submit.disabled = false;
+      submitLabel.textContent = 'Verstuur mijn aanmelding';
+    }
+  });
+}
+
 // Scroll work only updates the header state; photography stays on the compositor.
 let ticking = false;
 function updateScroll() {

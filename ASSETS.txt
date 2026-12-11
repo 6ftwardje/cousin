@@ -33,8 +33,22 @@ bjarne.webp: aangeleverd door opdrachtgever op 17 november 2026.
 Origineel: vierkante PNG van 1080 × 1080 px, omgezet naar WebP.
 Gebruikt op de teampagina; geen gegenereerd of stockportret.
 
+PORTRET GILLES
+gilles.webp: aangeleverde vierkante JPEG van 1080 × 1080 px, omgezet naar WebP.
+Gebruikt op de teampagina.
+
 HLN-LOGO — OFFICIËLE PNG
 hln-logo.png: afkomstig van de HLN-merkpagina van DPG Media.
 Alleen de transparante buitenmarge verwijderd, zonder het logo te wijzigen.
 Merkpagina: https://www.dpgmediagroup.com/nl-BE/over-dpg-media/merken/hln
 Origineel: https://images.ctfassets.net/765y2hpj99ul/2BCr0nm6MeV5jvBK2U6WV0/d1adb1123994a65609d79b3990f5c1a1/Logo_HLN.png
+
+EERSTE COUSIN-SHOOT
+shoot-crew, shoot-finishing, shoot-waves, shoot-styling en shoot-profile:
+de vijf aangeleverde zwart-witfoto's in WebP op twee breedtes.
+Fotografie @yentel_d.h, edits @thibaultdebaene.
+
+REFERENTIEONTWERP
+Keel Founders Template van Kedhareswer Naidu, lokaal aangepast voor Cousin.
+MIT-licentie: public/licenses/keel-founders.txt
+Inter Latin uit de meegeleverde template: public/licenses/inter.txt

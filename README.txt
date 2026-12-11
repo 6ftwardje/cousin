@@ -1,5 +1,5 @@
-COUSIN — EERSTE WEBSITEBASIS
-9 oktober 2026 · Office6
+COUSIN — WEBSITE
+11 december 2026 · Office6
 
 STARTEN
 Vanuit deze map: npm run dev
@@ -14,29 +14,28 @@ Home (/), Cousin (/cousin/), Services & prijzen (/services/), Team (/team/),
 Gallery (/gallery/), Contact (/contact/).
 Education (/education/) bevat de intake voor praktijklessen in het salon.
 
-De home is de eerste uitgewerkte visuele richting. De vijf vervolgpagina's
-hebben een samenhangende basis. De gallery heeft filters en een vergroting.
-Services heeft ankerlinks en FAQ-accordions. Het mobiele menu werkt met
-toetsenbordbediening en Escape. Dialogen hebben native focusbeheer.
+De homepage volgt de aangeleverde Keel Founders-landingspagina. Afspraak,
+galerij, persartikel en intake zijn bereikbaar vanuit de bijpassende secties.
+De galerij heeft filters en een vergroting. Services heeft ankerlinks en FAQ's.
+Het mobiele menu en de fotocarrousel ondersteunen toetsenbordbediening.
 Scroll- en binnenkomstanimaties respecteren prefers-reduced-motion.
 
 CMS-KEUZE BLIJFT OPEN
 De huidige site genereert statische HTML uit content/site.json.
 Pagina-inhoud, services, teamleden, beelden en praktische gegevens staan daar.
-src/render.mjs bevat de pagina-templates; src/styles.css de vormgeving;
+src/render.mjs en src/studio.mjs bevatten de templates. De basisstijl staat in
+src/styles.css. public/keel.css en public/studio.css bevatten de nieuwe vormgeving.
 src/main.js de browserinteracties. scripts/build.mjs bevat loadContent():
 de grens waar later een CMS-adapter dezelfde gegevensstructuur kan leveren.
 Een CMS is niet gekozen, geïnstalleerd of vereist. Hosting loopt via Netlify.
 Een CMS-koppeling vereist later nog implementatie; deze structuur bereidt ze voor.
 
 ONTWERPRICHTING
-Visuele these: warm en editorial, met het saliegroen van het Cousin-logo,
-gebroken wit, donkere fotografie en grote rustige typografie.
-Inhoud: openingsbeeld / merk -> verhaal -> salon -> services ->
-HLN-artikel -> gallery -> afspraak.
-Interactie: gelaagde hero-binnenkomst, subtiele beeldbeweging bij scrollen,
-beeldvergroting en hover-reacties. Geen carrousel of automatische video.
-Manrope wordt lokaal geladen. Het aangeleverde logo staat in public/images/cousin-logo.png.
+De homepage volgt de sectievolgorde van de aangeleverde template. De vijf
+zwart-witfoto's van de eerste Cousin-shoot zijn over de site verdeeld.
+De typografie, kolombreedtes, serviceblokken, carrousel en beweging volgen
+de referentie. Het aanbodblok leidt naar de Education-intake.
+De MIT-licentie en de fontlicentie staan in public/licenses/.
 
 BRONNEN EN ONDERZOEK
 Oorspronkelijke offerte (bewaard in het aparte klantdossier):
@@ -67,21 +66,18 @@ fotografie, logo of tekst van deze salons overgenomen. Onderzoeksscreenshots
 staan in het aparte klantdossier en zijn niet opgenomen in deze repository.
 
 BEELDEN EN TYPOGRAFIE
-Fotografie: tijdelijke Unsplash-sfeerbeelden, aangevuld met de aangeleverde
-persfoto van Bjarne en Gilles bij Cousin meets business (© Viktor Vervaeke).
-De home bevat een redactionele sectie met een kort citaat en een link naar het
-HLN-artikel van 5 oktober 2026.
-Herkomst: ASSETS.txt. Vervang ze vóór definitieve oplevering door aangeleverde
-salon-, team- en werkfotografie. WebP-versies zijn lokaal geoptimaliseerd.
-Typografie: Manrope (Google Fonts), SIL Open Font License, zie public/fonts/OFL.txt.
+De shootfoto's zijn beschikbaar in twee lokale WebP-formaten. De site gebruikt
+ook het aangeleverde logo, het portret van Bjarne en de persfoto bij het
+HLN-artikel (© Viktor Vervaeke). Alle herkomstgegevens staan in ASSETS.txt.
+Inter Latin uit de referentiemap wordt lokaal geladen.
+
+AFSPRAKEN
+De afspraakknoppen openen de Nederlandstalige Salonkee-widget van Cousin.
+De rechtstreekse URL staat in brand.bookingUrl in content/site.json.
 
 NOG TE BEVESTIGEN
 - Definitieve teksten, behandelingen en tarieven: huidige inhoud is een voorstel.
 - Bjarne: definitieve bio bevestigen; eigen portret is aangeleverd en toegevoegd.
-- Salonkee-boekingslink: brand.bookingUrl staat op null. CTA's openen daarom
-  een contactvenster, zonder een boeking of beschikbaarheid te simuleren.
-  Zet bookingUrl op de bevestigde HTTPS-link en bouw opnieuw: alle CTA's linken
-  dan rechtstreeks naar die boekingsomgeving.
 - Instagram: brand.instagramUrl is null; er wordt geen social profiel verzonnen.
 - Publiek salonadres: brand.publicAddress is null. Het bekende factuuradres
   wordt niet als salonadres gepubliceerd. Maps-route verschijnt na invulling.
@@ -99,7 +95,7 @@ Dit blijft een ontwerppreview: de HTML, robots.txt en X-Robots-Tag-header staan
 bewust op noindex / Disallow. Er is geen tracking of CMS.
 SEO-titels, descriptions en OG-basismetadata zijn aanwezig. Canonical, sitemap,
 OG-image en volledige HairSalon structured data volgen met het definitieve
-domein en bevestigde publieke gegevens. Contact verloopt via tel: en mailto:.
+domein en bevestigde publieke gegevens. Afspraken verlopen via Salonkee. Bellen en mailen kan via Contact.
 
 EDUCATION-INTAKE
 Netlify Forms verwerkt het statische formulier education-intake. Controleer vóór

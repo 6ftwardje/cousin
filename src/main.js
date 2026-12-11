@@ -1,75 +1,96 @@
-const header = document.querySelector('.site-header');
-const menuButton = document.querySelector('.menu-toggle');
+const header = document.querySelector('.kf-navbar');
+const menuButton = document.querySelector('.kf-menu');
 const mobileNav = document.querySelector('#mobile-nav');
-const main = document.querySelector('main');
-const footer = document.querySelector('footer');
+const desktopNav = window.matchMedia('(min-width: 1024px)');
+const mobileLinks = [...mobileNav.querySelectorAll('a')];
+const menuBackground = document.querySelectorAll('.skip-link, .kf-navbar, main, footer');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const ease = 'cubic-bezier(.16, 1, .3, 1)';
 let menuOpen = false;
-let menuAnimation;
-let menuItems = [];
+let menuFocusTimer;
+
+const cookieNotice = document.querySelector('.cookie-notice');
+if (cookieNotice) {
+  const noticeCookie = 'cousin_cookie_notice=seen';
+  function showNoticeIfNeeded() {
+    try {
+      cookieNotice.hidden = document.cookie.split(';').some(entry => entry.trim() === noticeCookie);
+    } catch {
+      cookieNotice.hidden = false;
+    }
+  }
+  showNoticeIfNeeded();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) showNoticeIfNeeded();
+  });
+  cookieNotice.querySelector('button').addEventListener('click', () => {
+    cookieNotice.hidden = true;
+    try {
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `${noticeCookie}; Path=/; Max-Age=15552000; SameSite=Lax${secure}`;
+    } catch {
+      // The notice can still be closed when the browser blocks storage.
+    }
+  });
+}
 
 function animate(element, keyframes, options = {}) {
   if (reduceMotion.matches || !element.animate) return null;
   return element.animate(keyframes, { duration: 280, easing: ease, ...options });
 }
 
-function closeMenu(restoreFocus = false, immediate = false) {
-  menuOpen = false;
-  menuAnimation?.cancel();
-  menuItems.forEach(animation => animation?.cancel());
-  if (restoreFocus || mobileNav.contains(document.activeElement)) {
-    const target = menuButton.getClientRects().length ? menuButton : header.querySelector('.brand');
-    target.focus({ preventScroll: true });
+function setMenuOpen(open) {
+  menuOpen = open;
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+  document.body.classList.toggle('menu-open', open);
+  menuBackground.forEach(element => { element.inert = open; });
+}
+
+function closeMenu(restoreFocus = false) {
+  clearTimeout(menuFocusTimer);
+  const focusWasInMenu = mobileNav.contains(document.activeElement);
+  setMenuOpen(false);
+  if (desktopNav.matches && (focusWasInMenu || document.activeElement === menuButton)) {
+    header.querySelector('.kf-brand').focus({ preventScroll: true });
+  } else if (restoreFocus) {
+    menuButton.focus({ preventScroll: true });
   }
   mobileNav.inert = true;
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Menu openen');
-  document.body.classList.remove('menu-open');
-  main.inert = false;
-  footer.inert = false;
-  const finish = () => { if (!menuOpen) mobileNav.hidden = true; };
-  menuAnimation = immediate ? null : animate(mobileNav,
-    [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-8px)' }],
-    { duration: 160, easing: 'ease-out' });
-  if (menuAnimation) menuAnimation.finished.then(finish, finish);
-  else finish();
 }
 
 menuButton.addEventListener('click', () => {
   if (menuOpen) { closeMenu(true); return; }
-  menuAnimation?.cancel();
-  menuOpen = true;
-  mobileNav.hidden = false;
   mobileNav.inert = false;
-  menuButton.setAttribute('aria-expanded', 'true');
-  menuButton.setAttribute('aria-label', 'Menu sluiten');
-  document.body.classList.add('menu-open');
-  main.inert = true;
-  footer.inert = true;
-  menuAnimation = animate(mobileNav,
-    [{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'translateY(0)' }]);
-  menuItems = [...mobileNav.querySelectorAll('a')].map((item, index) => animate(item,
-    [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }],
-    { duration: 320, delay: index * 22, fill: 'backwards' }));
-  (mobileNav.querySelector('[aria-current]') || mobileNav.querySelector('a')).focus({ preventScroll: true });
+  setMenuOpen(true);
+  menuFocusTimer = setTimeout(() => {
+    if (document.activeElement === menuButton || document.activeElement === document.body) {
+      mobileLinks[0].focus({ preventScroll: true });
+    }
+  }, 100);
 });
 
-window.matchMedia('(min-width: 901px)').addEventListener('change', event => {
-  if (event.matches && menuOpen) closeMenu(false, true);
+desktopNav.addEventListener('change', event => {
+  if (event.matches && menuOpen) closeMenu();
 });
 
-mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu(false, true)));
+mobileLinks.forEach(link => link.addEventListener('click', () => closeMenu()));
 
 document.addEventListener('keydown', event => {
   if (!menuOpen) return;
-  if (event.key === 'Escape') { closeMenu(true); return; }
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeMenu(true);
+  }
   if (event.key !== 'Tab') return;
-  const targets = [...header.querySelectorAll('a, button')].filter(element => element.getClientRects().length);
-  const first = targets[0];
-  const last = targets.at(-1);
-  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  clearTimeout(menuFocusTimer);
+  const targets = [menuButton, ...mobileLinks];
+  const index = targets.indexOf(document.activeElement);
+  const next = index === -1
+    ? (event.shiftKey ? targets.at(-1) : mobileLinks[0])
+    : targets[(index + (event.shiftKey ? -1 : 1) + targets.length) % targets.length];
+  event.preventDefault();
+  next.focus({ preventScroll: true });
 });
 
 const closingDialogs = new WeakMap();
@@ -90,7 +111,7 @@ function closeDialog(dialog) {
 }
 
 function openDialog(dialog) {
-  if (menuOpen) closeMenu(false, true);
+  if (menuOpen) closeMenu();
   const previous = closingDialogs.get(dialog);
   closingDialogs.delete(dialog);
   previous?.cancel();
@@ -112,7 +133,10 @@ document.querySelectorAll('dialog').forEach(dialog => {
   });
 });
 
-document.querySelectorAll('[data-booking]').forEach(button => button.addEventListener('click', () => openDialog(document.querySelector('#booking-dialog'))));
+document.querySelectorAll('[data-booking]').forEach(button => button.addEventListener('click', event => {
+  event.preventDefault();
+  openDialog(document.querySelector('#booking-dialog'));
+}));
 document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => openDialog(document.querySelector('#preview-dialog'))));
 
 const lightbox = document.querySelector('#lightbox');
@@ -184,6 +208,10 @@ document.querySelectorAll('.faq details').forEach(details => details.addEventLis
 const intakeForm = document.querySelector('.intake-form');
 if (intakeForm) {
   const tracks = intakeForm.elements.namedItem('traject');
+  const requestedTrack = new URLSearchParams(location.search).get('traject');
+  if (requestedTrack && [...tracks].some(input => input.value === requestedTrack)) {
+    tracks.value = requestedTrack;
+  }
   document.querySelectorAll('[data-education-track]').forEach(link => {
     link.addEventListener('click', () => {
       tracks.value = link.dataset.educationTrack;
@@ -228,16 +256,115 @@ if (intakeForm) {
   });
 }
 
-// Scroll work only updates the header state; photography stays on the compositor.
-let ticking = false;
-function updateScroll() {
-  header.classList.toggle('scrolled', window.scrollY > 10);
-  ticking = false;
+const hero = document.querySelector('.kf-hero');
+const heroMedia = hero?.querySelector('.kf-hero-media');
+const inkBlocks = Array.from(document.querySelectorAll('[data-ink]'), block => ({
+  block, words: [...block.querySelectorAll('.kf-ink')]
+}));
+let scheduled = false;
+function updateStudioScroll() {
+  scheduled = false;
+  if (!hero) return;
+  const scroll = window.scrollY;
+  header.classList.toggle('kf-light', scroll > 0);
+  menuButton.classList.toggle('kf-menu-over-hero', hero.getBoundingClientRect().bottom > 120);
+  if (!reduceMotion.matches && scroll <= hero.offsetHeight) {
+    const shift = Math.min(270, Math.max(0, (scroll - 77) * .27));
+    heroMedia.style.transform = `translateY(${shift}px) scale(1.05)`;
+  }
+  for (const {block, words} of inkBlocks) {
+    const progress = (innerHeight * .733 - block.getBoundingClientRect().top) / (innerHeight * .4);
+    words.forEach((word, i) => word.classList.toggle('kf-lit', i < Math.ceil(progress * words.length)));
+  }
 }
-window.addEventListener('scroll', () => {
-  if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); }
-}, { passive: true });
+function scheduleStudioScroll() {
+  if (!scheduled) {
+    scheduled = true;
+    requestAnimationFrame(updateStudioScroll);
+  }
+}
+if (hero) {
+  window.addEventListener('scroll', scheduleStudioScroll, {passive:true});
+  window.addEventListener('resize', scheduleStudioScroll);
+  updateStudioScroll();
+}
+
+if ('IntersectionObserver' in window) {
+  const reveals = new IntersectionObserver(entries => {
+    entries.forEach(({target,isIntersecting}) => {
+      if (!isIntersecting) return;
+      target.classList.add('kf-in');
+      reveals.unobserve(target);
+    });
+  });
+  document.querySelectorAll('.kf-rv,.kf-stepcard,.kf-tile').forEach(el => reveals.observe(el));
+  document.documentElement.classList.add('studio-motion');
+}
+
+const carousel = document.querySelector('.kf-quotes');
+if (carousel) {
+  const track = carousel.querySelector('.kf-track');
+  const slides = [...track.children];
+  const pause = carousel.querySelector('[data-slide-pause]');
+  carousel.querySelector('.kf-arrows').hidden = false;
+  // Adjacent copies keep both wraparound transitions one slide wide.
+  track.prepend(slides.at(-1).cloneNode(true));
+  track.append(slides[0].cloneNode(true));
+  const frames = [...track.children];
+  let position = 1;
+  let moving = false;
+  let visible = false;
+  let paused = false;
+  let timer;
+  function paint(instant = false) {
+    track.style.transition = instant ? 'none' : '';
+    track.style.transform = `translateX(-${position * 100}%)`;
+    frames.forEach((frame, i) => {
+      frame.classList.toggle('kf-on', i === position);
+      frame.setAttribute('aria-hidden', String(i !== position));
+    });
+  }
+  function settle() {
+    moving = false;
+    if (position === 0 || position === frames.length - 1) {
+      position = position === 0 ? slides.length : 1;
+      paint(true);
+    }
+  }
+  function advance(direction) {
+    if (moving) return;
+    position += direction;
+    moving = !reduceMotion.matches;
+    paint(!moving);
+    if (!moving) settle();
+  }
+  paint(true);
+  track.addEventListener('transitionend', event => {
+    if (event.target === track && event.propertyName === 'transform') settle();
+  });
+  reduceMotion.addEventListener('change', settle);
+  function playback() {
+    clearInterval(timer);
+    pause.hidden = reduceMotion.matches;
+    if (paused || reduceMotion.matches || document.hidden || !visible || carousel.matches(':hover,:focus-within')) return;
+    timer = setInterval(() => advance(1), 6000);
+  }
+  carousel.querySelectorAll('[data-slide]').forEach(button => button.addEventListener('click', () => advance(Number(button.dataset.slide))));
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    pause.textContent = paused ? '▷' : 'Ⅱ';
+    pause.setAttribute('aria-label', paused ? 'Diavoorstelling afspelen' : 'Diavoorstelling pauzeren');
+    playback();
+  });
+  for (const type of ['mouseenter','mouseleave','focusin','focusout']) carousel.addEventListener(type, () => requestAnimationFrame(playback));
+  document.addEventListener('visibilitychange', playback);
+  reduceMotion.addEventListener('change', playback);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; playback(); }).observe(carousel);
+  }
+  playback();
+}
 reduceMotion.addEventListener('change', () => {
   if (reduceMotion.matches) document.getAnimations().forEach(animation => animation.cancel());
+  scheduleStudioScroll();
 });
-updateScroll();

@@ -5,7 +5,7 @@
     "email": "contact@bycousin.be",
     "phone": "+32 472 32 04 74",
     "phoneHref": "+32472320474",
-    "bookingUrl": null,
+    "bookingUrl": "https://salonkee.be/salon/cousin/widget/service?lang=nl",
     "instagramUrl": null,
     "publicAddress": null,
     "openingHours": null
@@ -36,7 +36,7 @@
       "Een afspraak",
       "maken?"
     ],
-    "ctaText": "Bel of mail ons. Dan spreken we een moment af.",
+    "ctaText": "Kies je behandeling en boek een moment dat voor jou past via Salonkee.",
     "press": {
       "publication": "HLN",
       "date": "5 oktober 2026",
@@ -97,7 +97,8 @@
         "Persoonlijk advies"
       ],
       "priceFrom": null,
-      "image": "look-03.webp"
+      "image": "shoot-profile.webp",
+      "imageAlt": "Zijaanzicht van een korte coupe met een lage fade en textuur bovenop."
     },
     {
       "id": "colour",
@@ -110,7 +111,8 @@
         "Kleuradvies"
       ],
       "priceFrom": null,
-      "image": "hero.webp"
+      "image": "shoot-waves.webp",
+      "imageAlt": "Model met naar voren vallende golven in een wit T-shirt."
     },
     {
       "id": "style",
@@ -123,7 +125,8 @@
         "Afwerking"
       ],
       "priceFrom": null,
-      "image": "salon.webp"
+      "image": "shoot-styling.webp",
+      "imageAlt": "Een kapper brengt de punten van een korte coupe met de vingers in model."
     }
   ],
   "servicesPage": {
@@ -133,7 +136,7 @@
       "en stylen."
     ],
     "intro": "Van een knipbeurt tot highlights of een brushing. Hieronder lees je wat je bij ons kan laten doen.",
-    "priceNote": "De prijslijst staat nog niet online. Bel of mail ons voor de prijs van je behandeling.",
+    "priceNote": "Bekijk de actuele prijzen en vrije momenten bij Cousin op Salonkee.",
     "faq": [
       {
         "question": "Ik weet nog niet wat ik wil. Kan ik eerst advies vragen?",
@@ -141,11 +144,11 @@
       },
       {
         "question": "Hoe maak ik een afspraak?",
-        "answer": "Bel of mail ons om een moment af te spreken."
+        "answer": "Klik op ‘Maak een afspraak’, kies je behandeling en volg de stappen in Salonkee."
       },
       {
         "question": "Wat kost een behandeling?",
-        "answer": "De prijslijst staat nog niet op de website. Bel of mail ons voor de prijs van je behandeling."
+        "answer": "Bij elke behandeling in Salonkee vind je de prijs. Bel of mail ons gerust als je twijfelt welke behandeling je moet kiezen."
       }
     ]
   },
@@ -155,8 +158,8 @@
       "in het salon."
     ],
     "intro": "Begin je aan het kappersvak of wil je je technieken bijschaven? Volg les bij Cousin in Aalter.",
-    "image": "salon.webp",
-    "imageAlt": "Kapper föhnt kort haar met een borstel.",
+    "image": "shoot-finishing.webp",
+    "imageAlt": "Een kapper werkt de lok boven het voorhoofd van het zittende model bij.",
     "homeTitle": "Kapperslessen bij Cousin.",
     "homeText": "Voor beginners en kappers die hun technieken willen bijschaven. Je volgt les in ons salon in Aalter.",
     "confirmationTitle": "Je aanmelding is verstuurd.",
@@ -181,16 +184,24 @@
   "team": {
     "eyebrow": "TEAM",
     "title": [
-      "Bjarne",
+      "Bjarne & Gilles",
       "van Cousin."
     ],
-    "intro": "Maak kennis met Bjarne, kapper bij Cousin in Aalter.",
+    "intro": "Maak kennis met Bjarne en Gilles, de kappers van Cousin in Aalter.",
     "members": [
       {
         "name": "Bjarne",
         "role": "Kapper bij Cousin",
         "bio": "Samen met Gilles runt Bjarne Cousin in Aalter. Ze willen van het salon ook een plek maken waar jonge ondernemers elkaar leren kennen. Daarvoor organiseerden ze ‘Cousin meets business’.",
         "portrait": "bjarne.webp"
+      },
+      {
+        "name": "Gilles Vandermeulen",
+        "displayName": "Gilles",
+        "role": "Kapper bij Cousin",
+        "bio": "Gilles runt samen met Bjarne het kapsalon Cousin in Aalter.",
+        "portrait": "gilles.webp",
+        "instagramUrl": "https://www.instagram.com/gillesvandermeulen_/"
       }
     ]
   },
@@ -200,7 +211,7 @@
       "Ideeën voor",
       "je haar."
     ],
-    "intro": "Zie je een coupe of kleur die je mooi vindt? Laat de foto zien bij je afspraak.",
+    "intro": "De coupes en de handen erachter, gefotografeerd tijdens de eerste shoot van Cousin.",
     "filters": [
       {
         "id": "all",
@@ -211,52 +222,40 @@
         "label": "Haar"
       },
       {
-        "id": "salon",
-        "label": "Salon"
+        "id": "shoot",
+        "label": "Op de set"
       }
     ],
     "images": [
       {
-        "src": "hero.webp",
-        "alt": "Lang haar met losse golven",
+        "src": "shoot-profile.webp",
+        "alt": "Zijaanzicht van een korte coupe met een lage fade en textuur bovenop.",
         "category": "hair",
-        "caption": "Zachte golven",
-        "credit": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1"
+        "caption": "Textuur in profiel"
       },
       {
-        "src": "look-03.webp",
-        "alt": "Kort haar met veel textuur",
+        "src": "shoot-styling.webp",
+        "alt": "Een kapper brengt de punten van een korte coupe met de vingers in model.",
+        "category": "shoot",
+        "caption": "De styling"
+      },
+      {
+        "src": "shoot-waves.webp",
+        "alt": "Model met naar voren vallende golven in een wit T-shirt.",
         "category": "hair",
-        "caption": "Kort met textuur",
-        "credit": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce"
+        "caption": "Natuurlijke slag"
       },
       {
-        "src": "studio.webp",
-        "alt": "Salon met ronde spiegels en donkere stoelen",
-        "category": "salon",
-        "caption": "Ronde spiegels",
-        "credit": "https://images.unsplash.com/photo-1600948836101-f9ffda59d250"
+        "src": "shoot-finishing.webp",
+        "alt": "Een kapper werkt de lok boven het voorhoofd van het zittende model bij.",
+        "category": "shoot",
+        "caption": "De afwerking"
       },
       {
-        "src": "look-04.webp",
-        "alt": "Kort haar met een natuurlijke afwerking",
-        "category": "hair",
-        "caption": "Kort geknipt",
-        "credit": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d"
-      },
-      {
-        "src": "look-01.webp",
-        "alt": "Lang, los haar",
-        "category": "hair",
-        "caption": "Lang en los",
-        "credit": "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e"
-      },
-      {
-        "src": "salon.webp",
-        "alt": "Een brushing in een kapsalon",
-        "category": "salon",
-        "caption": "Brushing",
-        "credit": "https://images.unsplash.com/photo-1562322140-8baeececf3df"
+        "src": "shoot-crew.webp",
+        "alt": "Drie modellen bij een auto tijdens de eerste shoot van Cousin.",
+        "category": "shoot",
+        "caption": "Buiten op de set"
       }
     ]
   },
@@ -266,12 +265,12 @@
       "Bel of mail",
       "ons gerust."
     ],
-    "intro": "Een afspraak maken of iets vragen over je haar? Je bereikt ons via telefoon of e-mail.",
+    "intro": "Boek je afspraak via Salonkee. Voor vragen over je haar kan je ons bellen of mailen.",
     "locationNote": "Bel of mail ons voor het salonadres.",
     "hoursNote": "Bel of mail ons voor de openingsuren."
   },
   "preview": {
     "label": "Ontwerppreview",
-    "text": "Je bekijkt een ontwerp van de website. De behandelingen en teksten worden nog nagekeken. Tarieven, adres, openingsuren en de online boekingslink volgen nog. Het portret van Bjarne en de foto bij het HLN-artikel zijn aangeleverd. De overige foto’s komen van Unsplash."
+    "text": "Je bekijkt het ontwerp van de nieuwe Cousin-website. De foto’s komen uit de eerste shoot van Cousin. De behandelingen en praktische gegevens worden nog afgestemd met het salon."
   }
 }

@@ -101,6 +101,24 @@ body:not(.page-home) .kf-navbar {margin-bottom:0}
   .kf-mobile-nav .kf-link:hover {opacity:.6}
 }
 
+.kf-links .kf-link-education,
+.kf-mobile-nav .kf-link-education {
+  padding:8px 16px;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:var(--accent);
+  color:#fff;
+}
+.kf-link-education::after {display:none}
+.kf-links .kf-link-education:hover,
+.kf-mobile-nav .kf-link-education:hover {background:var(--accent-hover);opacity:1}
+.kf-links .kf-link-education[aria-current=page],
+.kf-mobile-nav .kf-link-education[aria-current=page] {
+  border-color:var(--accent);
+  background:var(--accent-tint);
+  color:var(--accent);
+}
+
 @media (prefers-reduced-motion:reduce) {
   .kf-menu span, .kf-mobile-nav, .kf-mobile-nav-links {transition:none}
 }

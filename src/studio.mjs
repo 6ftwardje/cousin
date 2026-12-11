@@ -10,15 +10,11 @@ function letters(text) {
     `<span class="kf-ch" style="--i:${index++}">${escape(c)}</span>`).join('')}</span>`).join(' ');
 }
 
-export function studioHeader(page, routes) {
-  const destinations = page === 'home' ? [
-    {href:'#services',label:'Services'}, {href:'#werkwijze',label:'Werkwijze'},
-    {href:'#education',label:'Education'}, {href:'#in-beeld',label:'In beeld'},
-    {href:'/contact/',label:'Contact'}
-  ] : routes.slice(1);
+export function studioHeader(page, destinations) {
   const nav = destinations.map(({ id, href, label }) => {
     const current = page === id ? ' aria-current="page"' : '';
-    return `<a class="kf-link" href="${href}"${current}>${escape(label)}</a>`;
+    const accent = id === 'education' ? ' kf-link-education' : '';
+    return `<a class="kf-link${accent}" href="${href}"${current}>${escape(label)}</a>`;
   }).join('');
   return `<a href="#main" class="skip-link">Naar de inhoud</a>
     <header class="kf-navbar${page === 'home' ? '' : ' kf-light'}">

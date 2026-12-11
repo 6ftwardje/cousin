@@ -9,12 +9,14 @@ const link = (href, label, extra = '') => `<a class="text-link ${extra}" href="$
 const routes = [
   { id: 'home', href: '/', label: 'Home' },
   { id: 'cousin', href: '/cousin/', label: 'Cousin' },
-  { id: 'services', href: '/services/', label: 'Services & prijzen' },
+  { id: 'services', href: '/services/', label: 'Services' },
   { id: 'education', href: '/education/', label: 'Education' },
   { id: 'team', href: '/team/', label: 'Team' },
-  { id: 'gallery', href: '/gallery/', label: 'Gallery' },
+  { id: 'gallery', href: '/gallery/', label: 'Galerij' },
   { id: 'contact', href: '/contact/', label: 'Contact' }
 ];
+const mainNav = ['services', 'team', 'gallery', 'contact', 'education']
+  .map(id => routes.find(route => route.id === id));
 export { routes };
 
 function booking(data, label = 'Maak een afspraak', className = 'button') {
@@ -160,5 +162,5 @@ const renderers = { home: studioHome, cousin: about, services, education, educat
 export function renderPage(page, data, activePage = page) {
   const titles = { home: 'Cousin — Good hair. Better mood. | Kapsalon Aalter', cousin: 'Het verhaal van Cousin | Kapsalon Aalter', services: 'Services & prijzen | Cousin Aalter', education: 'Kapperslessen in Aalter | Cousin Education', educationThanks: 'Bedankt voor je aanmelding | Cousin Education', team: 'Bjarne & Gilles van Cousin | Kapsalon Aalter', gallery: 'Foto’s en inspiratie | Cousin Aalter', contact: 'Contact en afspraken | Cousin Aalter' };
   const descriptions = { home: 'Knippen, kleuren en stylen bij Bjarne en Gilles in Aalter. Maak een afspraak bij Cousin of bekijk de behandelingen.', cousin: data.about.intro, services: data.servicesPage.intro, education: data.education.intro, educationThanks: 'Bedankt voor je aanmelding bij Cousin Education.', team: data.team.intro, gallery: data.gallery.intro, contact: data.contact.intro };
-  return `<!doctype html><html lang="nl-BE"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#1f504d"><title>${escape(titles[page])}</title><meta name="description" content="${escape(descriptions[page])}"><meta property="og:title" content="${escape(titles[page])}"><meta property="og:description" content="${escape(descriptions[page])}"><meta property="og:type" content="website"><meta property="og:locale" content="nl_BE"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/keel.css"><link rel="stylesheet" href="/studio.css"><script src="/main.js" defer></script></head><body class="page-${page}">${studioHeader(activePage, routes)}<main id="main" tabindex="-1"${page === 'home' ? ' class="kf-root"' : ''}>${renderers[page](data)}</main>${studioFooter(data, routes)}${dialogs(data)}</body></html>`;
+  return `<!doctype html><html lang="nl-BE"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#1f504d"><title>${escape(titles[page])}</title><meta name="description" content="${escape(descriptions[page])}"><meta property="og:title" content="${escape(titles[page])}"><meta property="og:description" content="${escape(descriptions[page])}"><meta property="og:type" content="website"><meta property="og:locale" content="nl_BE"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/keel.css"><link rel="stylesheet" href="/studio.css"><script src="/main.js" defer></script></head><body class="page-${page}">${studioHeader(activePage, mainNav)}<main id="main" tabindex="-1"${page === 'home' ? ' class="kf-root"' : ''}>${renderers[page](data)}</main>${studioFooter(data, routes)}${dialogs(data)}</body></html>`;
 }

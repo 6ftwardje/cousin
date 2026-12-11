@@ -191,8 +191,8 @@ figcaption{font-size:9px;color:var(--muted);margin-top:10px}
 .faq details[open] summary>span{transform:rotate(45deg)}
 .faq details p{font-size:12px;max-width:600px;color:var(--muted);padding-bottom:24px;line-height:1.85}
 .team-page.section-pad{padding:0}
-.team-member{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;min-height:650px}
-.team-bio{padding:90px var(--gutter);align-self:center}
+.team-member{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-items:stretch;min-height:650px}
+.team-bio{padding:90px var(--gutter);padding-inline-end:min(var(--gutter),5%,48px);align-self:center}
 .team-portrait{background:var(--sage-light);min-height:530px;position:relative;display:grid;place-items:center;overflow:hidden}
 .team-portrait>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 45%}
 .portrait-letter{font-size:clamp(220px,27vw,410px);line-height:1;letter-spacing:-.14em;font-weight:800;transform:translate(-15px,-30px);color:var(--sage)}
